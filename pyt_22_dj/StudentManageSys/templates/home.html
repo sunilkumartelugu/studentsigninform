@@ -1,0 +1,47 @@
+{% extends 'index.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link 
+    rel="stylesheet" 
+    href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <h2>This is my home page!</h2>
+        {% comment %} <h3>Name : {{Records.Emp_mail}}</h3>
+        <h3>Age : {{Records.Emp_age}}</h3>
+        <h3>Mobile : {{Records.Emp_name}}</h3> {% endcomment %}
+     
+            {% for record in Records %}
+    
+             <h3>{{forloop.counter}}</h3>
+             <h3>{{record.Emp_name}}</h3>
+             <h3>{{record.Emp_age}}</h3>
+             <h3>{{record.Emp_mail}}</h3>
+             <h3>{{record.Emp_address}}</h3>
+             <h3>{{record.Emp_Salary}}</h3>
+  
+            {% endfor %}
+            <button><a href="{% url 'display_emp' %}">Back to Home</a></button>
+
+
+
+
+
+        
+    
+    
+
+        
+
+
+
+</body>
+</html>
+{% endblock content %}
+

@@ -1,0 +1,20 @@
+django-admin startproject <proj_name>
+cd <directory_name>
+python manage.py runserver
+pip --version
+pip install django
+command pallate ->create envi
+In terminal --> .venv/Scripts/activate
+                .venv\Scripts\activate
+pip freeze
+
+python manage.py startapp <App_name>
+
+
+Sqlite3viewer
+
+
+
+
+
+root urls -->app urls-->select path-->views-->display http

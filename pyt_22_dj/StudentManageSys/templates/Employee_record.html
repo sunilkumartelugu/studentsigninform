@@ -1,0 +1,33 @@
+{% extends 'index.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Record</title>
+    {% load static %}
+    <link 
+    rel="stylesheet" 
+    href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <h2>Employee Record</h2>
+            {% for record in Records %}
+    
+             <h3>{{forloop.counter}}</h3>
+             <h3>{{record.Emp_name}}</h3>
+             <h3>{{record.Emp_age}}</h3>
+             <h3>{{record.Emp_mail}}</h3>
+             <h3>{{record.Emp_address}}</h3>
+             <h3>{{record.Emp_Salary}}</h3>
+             <button><a href="{% url 'deleteEmp' record.id %}">Delete Record</a></button><br><br>
+            <button><a href="{% url 'updateEmp' record.id %}">Update Record</a></button><br><br>
+            {% endfor %}
+            
+            
+            <button><a href="{% url 'display_emp' %}">Back to Home</a></button>
+</body>
+</html>
+{% endblock content %}
+

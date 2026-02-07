@@ -1,0 +1,45 @@
+{% extends 'index.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link 
+    rel="stylesheet" 
+    href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <h1>Employee Data</h1>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <h1>{{ message }}</h1>
+        {% endfor %}
+    {% endif %}
+        
+        {% comment %} <h3>Name : {{Records.name}}</h3>
+        <h3>Age : {{Records.age}}</h3>
+        <h3>Mobile : {{Records.mobile}}</h3> {% endcomment %}
+     
+            {% for record in Records %}
+    
+             {% comment %} <h3>{{forloop.counter}}</h3> {% endcomment %}
+             <h3>{{record.Emp_name}}</h3>
+             {% comment %} <h3>{{record.Emp_age}}</h3> {% endcomment %}
+             <h3>{{record.Emp_mail}}</h3>
+             {% comment %} <h3>{{record.Emp_address}}</h3>
+             <h3>{{record.Emp_Salary}}</h3> {% endcomment %}
+             <br>
+             <button><a href="{% url 'emp_by_val' record.id %}"> Display {{record.Emp_name}} Details</a></button>
+            <br><br><br>
+            {% endfor %}
+
+
+            <button><a href="{% url 'empInput' %}"> Add Employee</a></button>
+</body>
+</html>
+{% endblock content %}
+

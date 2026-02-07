@@ -1,0 +1,31 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details Form</title>
+</head>
+<body>
+    <h1>Employee Details Form :</h1>
+    <form method = 'POST'>
+        {% csrf_token %}
+        <label for="name">Employee Name :</label><br>
+        <input type="text" name = "empName" placeholder = "Enter Employee Name"><br><br>
+        <label for="age">Employee Age :</label><br>
+        <input type="number" name = "empage" placeholder = "Enter Employee Age"><br><br>
+        <label for="email">Employee Email :</label><br>
+        <input type="email" name = "empmail" placeholder = "Enter Employee Mail"><br><br>
+        <label for="address">Employee Address :</label><br>
+        <input type="text" name = "empAddress" placeholder = "Enter Employee Address"><br><br>
+        <label for="salary">Employee Salary :</label><br>
+        <input type="number" name = "empSalary" placeholder = "Enter Employee Salary"><br><br><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+{% endblock content %}
+
+

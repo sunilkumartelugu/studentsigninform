@@ -1,0 +1,25 @@
+{% extends 'index.html' %}
+{% block content %}
+<body>
+    <h1>Student Registration Form :</h1>
+    <form method = 'POST'>
+        {% csrf_token %}
+        <label for="name">Student Name :</label><br>
+        <input type="text" name = "StuName" placeholder = "Enter Student Name"><br><br>
+        <label for="email">Student Email :</label><br>
+        <input type="email" name = "Stumail" placeholder = "Enter Student Mail"><br><br>
+        <label for="address">Student Address :</label><br>
+        <input type="text" name = "StuAddress" placeholder = "Enter Student Address"><br><br>
+        <label for="address">Password :</label><br>
+        <input type="password" name = "password" placeholder = "Password"><br><br>
+        <label for="address">Confirm Password :</label><br>
+        <input type="password" name = "confirm_password" placeholder = "Re-Enter Password"><br><br>
+
+        <button type="submit">Submit</button>
+
+        <button>If already registered ?Login</button>
+    </form>
+
+</body>
+{% endblock content %}
+
